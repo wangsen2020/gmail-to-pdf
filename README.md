@@ -1,12 +1,20 @@
 <p align="center"><img src="extension/icons/icon-128.png" width="88" alt="Gmail2PDF"></p>
 
-# Gmail2PDF
+# Gmail2PDF — Save Gmail Emails as PDF, Images, Word and Markdown
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Português (Brasil)](README.pt-BR.md)
 
 **Save Gmail messages in a format you can keep.**
 
 Gmail2PDF is a small open-source Chrome extension for saving expanded Gmail messages with their rendered styles. PDF keeps selectable text and links; PNG captures a continuous image.
+
+**Left-click the red PDF button in the Gmail message toolbar to download a PDF. Right-click the same button to choose PDF, PNG long image, Word (.doc) or Markdown (.md).**
+
+## Why use Gmail2PDF?
+
+Gmail2PDF is a personal email export tool for Chrome. Save Gmail as PDF directly to Downloads without a print dialog, keep selectable text and clickable links, or save a long email as one continuous PNG image. Word and Markdown exports make email content easier to reuse. It converts the message bodies you have opened and expanded in your browser.
+
+Rendering preserves colors, fonts, backgrounds and tables where supported by Chromium. A4 pagination, remote images and animation frames can differ from the original email. Gmail already supports Print → Save as PDF; Gmail2PDF adds direct downloads and a convenient format menu.
 
 ![Gmail2PDF usage — synthetic email](docs/images/usage-en.png)
 
