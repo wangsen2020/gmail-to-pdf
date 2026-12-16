@@ -57,7 +57,7 @@ function render(n) {
 async function run() {
   const doc = await chrome.runtime.sendMessage({type:'read'})
   document.title=doc.subject
-  const image=doc.format==='png'
+  const image=['png','doc','md'].includes(doc.format)
   if (image) {
     Object.assign(document.body.style,{
       width:Math.max(...doc.messages.map(m=>m.width))+'px',
@@ -97,6 +97,24 @@ async function run() {
   }
   await new Promise(resolve=>setTimeout(resolve,180))
   const {width,height}=document.body.getBoundingClientRect()
-  chrome.runtime.sendMessage({type:'ready',missing,width:Math.ceil(width),height:Math.ceil(height)})
+  let content
+  if(doc.format==='doc') content='<!doctype html><html><head><meta charset="utf-8"></head><body>'+document.body.innerHTML.replace(/<script[\s\S]*?<\/script>/gi,'')+'</body></html>'
+  if(doc.format==='md') {
+    function md(n) {
+      if(n.nodeType===3) return n.textContent.replace(/([\\`*_\[\]])/g,'\\$1')
+      if(n.nodeType!==1 || n.matches('script,style')) return ''
+      const text=[...n.childNodes].map(md).join('')
+      if(n.tagName==='IMG') return n.src?'!['+(n.alt||'')+']('+n.src+')':''
+      if(n.tagName==='A') return n.href?'['+text+']('+n.href+')':text
+      if(n.tagName==='BR') return '\n'
+      if(/^H[1-6]$/.test(n.tagName)) return '\n'+ '#'.repeat(Number(n.tagName[1]))+' '+text+'\n\n'
+      if(n.matches('b,strong')) return '**'+text+'**'
+      if(n.tagName==='LI') return '\n- '+text.trim()
+      if(n.matches('td,th')) return text+' | '
+      return n.matches('div,p,article,tr,table,ul,ol,blockquote')?'\n'+text+'\n':text
+    }
+    content=md(document.body).replace(/\n{3,}/g,'\n\n').trim()
+  }
+  chrome.runtime.sendMessage({type:'ready',missing,content,width:Math.ceil(width),height:Math.ceil(height)})
 }
 run().catch(e=>chrome.runtime.sendMessage({type:'error',error:e.message}))

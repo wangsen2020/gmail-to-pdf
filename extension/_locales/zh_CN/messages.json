@@ -1,0 +1,86 @@
+{
+  "extName": {
+    "message": "MailPrint · Gmail 原样 PDF"
+  },
+  "extDesc": {
+    "message": "将已展开的 Gmail 邮件保存为 PDF 或 PNG，保留正文样式。Shift + 点击添加归档页眉。"
+  },
+  "save": {
+    "message": "保存已展开的邮件为 PDF"
+  },
+  "tip": {
+    "message": "左键 PDF · 右键更多格式 · Shift + 左键归档 PDF"
+  },
+  "dismiss": {
+    "message": "关闭"
+  },
+  "open": {
+    "message": "请先打开邮件"
+  },
+  "preparing": {
+    "message": "正在生成 $VALUE$…",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "download": {
+    "message": "已开始下载 $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "missing": {
+    "message": "已开始下载，部分图片不可用"
+  },
+  "retry": {
+    "message": "请重试"
+  },
+  "updated": {
+    "message": "插件已更新，请刷新 Gmail 后重试"
+  },
+  "failed": {
+    "message": "导出失败 · $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeout": {
+    "message": "导出超时，请检查网络后重试"
+  },
+  "dimensions": {
+    "message": "无法确定图片尺寸"
+  },
+  "tooLong": {
+    "message": "邮件过长，请分批展开后导出"
+  },
+  "changed": {
+    "message": "导出页面已更改"
+  },
+  "generate": {
+    "message": "无法生成文件"
+  },
+  "archive": {
+    "message": "归档"
+  },
+  "closed": {
+    "message": "导出页已关闭"
+  },
+  "formats": {
+    "message": "导出格式"
+  },
+  "png": {
+    "message": "PNG 长图"
+  },
+  "doc": {
+    "message": "Word 文档（.doc）"
+  },
+  "md": {
+    "message": "Markdown（.md）"
+  }
+}

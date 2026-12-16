@@ -8,8 +8,7 @@ window.dispatchEvent(new Event(reset))
 document.querySelectorAll('[data-mailprint="'+chrome.runtime.id+'"]').forEach(el=>el.remove())
 host.style.cssText='display:inline-flex;position:relative;z-index:5;height:20px;vertical-align:middle;align-items:center;margin-inline:3px'
 const root=host.attachShadow({mode:'closed'})
-const zh=document.documentElement.lang.startsWith('zh') || (!document.documentElement.lang && navigator.language.startsWith('zh'))
-const t=(cn,en)=>zh?cn:en
+const t=(key,value)=>{try{return chrome.runtime?.id ? chrome.i18n.getMessage(key,value) : ''}catch{return ''}}
 const btn=document.createElement('button')
 const style=document.createElement('style')
 style.textContent=`
@@ -28,12 +27,12 @@ path.setAttribute('fill','currentColor')
 path.setAttribute('d','M4 2h11l5 5v4h-2V8h-5V4H6v7H4zM4 21v-9h5v6H6v3zm2-5h1v-2H6zm4 5v-9h4l1 1v7l-1 1zm2-2h1v-5h-1zm4 2v-9h5v2h-3v2h2v2h-2v3z')
 svg.append(path)
 btn.append(svg)
-const label=t('保存已展开的邮件为 PDF','Save expanded messages as PDF')
+const label=t('save')
 btn.setAttribute('aria-label',label)
 root.append(style,btn)
 const tip=document.createElement('div')
 tip.style.cssText='position:fixed;z-index:2147483647;background:#303134;color:white;border-radius:5px;padding:7px 11px;font:13px/20px Arial,sans-serif;pointer-events:none;max-width:85vw'
-tip.textContent=t('左键 PDF · 右键 PNG 长图 · Shift + 左键归档 PDF','Click for PDF · Right-click for PNG · Shift + click for archive PDF')
+tip.textContent=t('tip')
 btn.setAttribute('aria-description',tip.textContent)
 function show() {
   const r=btn.getBoundingClientRect()
@@ -51,7 +50,7 @@ function notify(text) {
   box.setAttribute('role','status')
   const close=document.createElement('button')
   close.style.cssText='color:white;border:none;background:none;font-size:20px;cursor:pointer'
-  close.setAttribute('aria-label',t('关闭','Dismiss'))
+  close.setAttribute('aria-label',t('dismiss'))
   close.textContent='×'
   close.onclick=()=>box.remove()
   box.append(text,close)
@@ -64,24 +63,54 @@ async function save(archive=false,format="pdf") {
   btn.disabled=true
   try {
     const doc=mailSnapshot.capture(archive)
-    if (!doc.messages.length) return notify(t('请先打开邮件','Open a message first'))
+    if (!doc.messages.length) return notify(t('open'))
     doc.format=format
     const type=format.toUpperCase()
-    notify(t('正在生成 '+type+'…','Preparing '+type+'…'))
+    notify(t('preparing',type))
     const result=await chrome.runtime.sendMessage({type:'export',doc})
-    if (!result?.ok) throw Error(result?.error||'请重试')
-    notify(result.missing ? t('已开始下载，部分图片不可用','Download started with missing images') : t('已开始下载 '+type,type+' download started'))
+    if (!result?.ok) throw Error(result?.error||t('retry'))
+    notify(result.missing ? t('missing') : t('download',type))
   } catch(e) {
     notify(/context invalidated/i.test(e.message)
-      ? t('插件已更新，请刷新 Gmail 后重试','Extension updated. Refresh Gmail and retry.')
-      : t('导出失败 · ','Export failed · ')+e.message)
+      ? t('updated')
+      : t('failed',e.message))
   }
   finally { btn.disabled=false }
 }
+const menu=document.createElement('div')
+menu.setAttribute('role','menu')
+menu.setAttribute('aria-label',t('formats'))
+menu.style.cssText='position:fixed;z-index:2147483647;background:white;color:#202124;border:1px solid #dadce0;border-radius:8px;padding:5px;min-width:230px;font:14px Arial,sans-serif'
+for (const format of ['pdf','png','doc','md']) {
+  const item=document.createElement('button')
+  item.setAttribute('role','menuitem')
+  item.textContent=format==='pdf'?'PDF':t(format)
+  item.style.cssText='display:block;width:100%;text-align:start;padding:10px;border:0;border-radius:4px;background:white;color:#202124;cursor:pointer;font:inherit'
+  item.onmouseenter=()=>item.style.background='#f1f3f4'
+  item.onmouseleave=()=>item.style.background='white'
+  item.onclick=()=>{menu.remove();save(false,format)}
+  menu.append(item)
+}
+function closeMenu(e) {if (!menu.contains(e.target) && !host.contains(e.target)) menu.remove()}
+document.addEventListener('pointerdown',closeMenu)
+menu.onkeydown=e=>{
+  const items=[...menu.children],i=items.indexOf(document.activeElement)
+  if(e.key==='Escape'){menu.remove();btn.focus()}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();items[(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus()}
+}
+function showMenu() {
+ tip.remove()
+ const r=btn.getBoundingClientRect()
+ document.body.append(menu)
+ menu.style.left=Math.max(5,Math.min(innerWidth-menu.offsetWidth-5,r.left))+'px'
+ menu.style.top=(r.bottom+menu.offsetHeight+5>innerHeight?r.top-menu.offsetHeight-5:r.bottom+5)+'px'
+ menu.firstElementChild.focus()
+}
+btn.onkeydown=e=>{if(e.key==='F10'&&e.shiftKey){e.preventDefault();showMenu()}}
 btn.oncontextmenu=e=>{
   e.preventDefault()
   e.stopPropagation()
-  save(false,'png')
+  showMenu()
 }
 btn.onclick=e=>{e.stopPropagation();save(e.shiftKey)}
 chrome.runtime.onMessage.addListener(m=>{if(m.type==='save') save()})
@@ -131,6 +160,8 @@ window.addEventListener(reset,()=>{
   host.remove()
   tip.remove()
   toast?.remove()
+  menu.remove()
+  document.removeEventListener('pointerdown',closeMenu)
 },{once:true})
 sync()
 })()
