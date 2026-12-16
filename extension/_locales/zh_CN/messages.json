@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "MailPrint · Gmail 原样 PDF"
+    "message": "Gmail2PDF · Gmail 原样 PDF"
   },
   "extDesc": {
     "message": "将已展开的 Gmail 邮件保存为 PDF 或 PNG，保留正文样式。Shift + 点击添加归档页眉。"

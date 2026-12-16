@@ -9,7 +9,7 @@ with sync_playwright() as pw:
    messages=json.loads((E/'_locales'/locale/'messages.json').read_text())
    p.set_viewport_size({'width':1000,'height':730})
    p.set_content("""<html><body style="margin:0;background:#f6f8fc;font:16px Arial;color:#202124">
-   <header style="padding:24px;font-size:24px">Gmail <small style="font-size:14px;color:#697586">· MailPrint demo</small></header>
+   <header style="padding:24px;font-size:24px">Gmail <small style="font-size:14px;color:#697586">· Gmail2PDF demo</small></header>
    <main role="main" style="margin:0 24px;padding:20px 40px;background:white;border-radius:16px">
    <div class="G-atb" style="height:48px"><div class="G-tF"><span class="G-Ni"><button class="nf" style="border:0;background:#eee;padding:10px">•••</button></span></div></div>
    <h2 class="hP">Your monthly project update</h2><div class="adn"><p class="gD">Example Team &lt;team@example.com&gt;</p>

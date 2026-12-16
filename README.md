@@ -1,14 +1,14 @@
-<p align="center"><img src="extension/icons/icon-128.png" width="88" alt="MailPrint"></p>
+<p align="center"><img src="extension/icons/icon-128.png" width="88" alt="Gmail2PDF"></p>
 
-# MailPrint
+# Gmail2PDF
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Português (Brasil)](README.pt-BR.md)
 
 **Save Gmail messages in a format you can keep.**
 
-MailPrint is a small open-source Chrome extension for saving expanded Gmail messages with their rendered styles. PDF keeps selectable text and links; PNG captures a continuous image.
+Gmail2PDF is a small open-source Chrome extension for saving expanded Gmail messages with their rendered styles. PDF keeps selectable text and links; PNG captures a continuous image.
 
-![MailPrint usage — synthetic email](docs/images/usage-en.png)
+![Gmail2PDF usage — synthetic email](docs/images/usage-en.png)
 
 Left-click the red PDF button to download PDF. Right-click it to choose PDF, PNG long image, Word (.doc) or Markdown (.md). Shift + left-click adds subject, sender and date to PDF. Keyboard users can focus the button and press Shift + F10 to open the menu.
 
@@ -39,11 +39,11 @@ Email bodies are not sent to a conversion service or stored by the extension. Lo
 
 ## GoodExts
 
-[GoodExts](https://goodexts.com) publishes browser extensions and productivity tools. MailPrint has a regular listing in [Operations tools](https://goodexts.com/zh/operations).
+[GoodExts](https://goodexts.com) publishes browser extensions and productivity tools. Gmail2PDF has a regular listing in [Operations tools](https://goodexts.com/zh/operations).
 
 ## Development
 
-Version 0.3.0. Run targeted checks with Python Playwright and PyMuPDF installed.
+Version 0.3.1. Run targeted checks with Python Playwright and PyMuPDF installed.
 
 ```powershell
 python -X utf8 tests/usage-preview.py
