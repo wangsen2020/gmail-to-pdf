@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail 原样 PDF · MailPrint",
+  "version": "0.2.3",
+  "description": "直接保存 Gmail 已展开的邮件，保留正文样式、可搜索文字和链接。右键导出 PNG 长图，Shift + 点击附加归档页眉。",
+  "permissions": [
+    "debugger",
+    "downloads",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://mail.google.com/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "保存已展开的邮件为 PDF",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "24": "icons/icon-24.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/mail/*"
+      ],
+      "js": [
+        "capture.js",
+        "toolbar.js"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://*.googleusercontent.com; img-src https://*.googleusercontent.com https://mail.google.com data:; base-uri 'none'; form-action 'none'; object-src 'none'"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "24": "icons/icon-24.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
