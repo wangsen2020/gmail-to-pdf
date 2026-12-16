@@ -1,12 +1,20 @@
 <p align="center"><img src="extension/icons/icon-128.png" width="88" alt="Gmail2PDF"></p>
 
-# Gmail2PDF
+# Gmail2PDF — Salvar e-mail do Gmail em PDF, imagem, Word e Markdown
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Português (Brasil)](README.pt-BR.md)
 
 **Guarde seus e-mails do Gmail no formato que precisar.**
 
 Gmail2PDF é uma extensão de código aberto para Chrome que salva mensagens abertas do Gmail com a formatação renderizada. O PDF mantém texto selecionável e links; o PNG cria uma imagem longa.
+
+**Clique no botão vermelho de PDF na barra da mensagem do Gmail para baixar um PDF. Clique com o botão direito no mesmo botão para escolher PDF, imagem longa PNG, Word (.doc) ou Markdown (.md).**
+
+## Por que usar o Gmail2PDF?
+
+Gmail2PDF é uma extensão do Chrome para guardar e-mails pessoais. Salve e-mails do Gmail em PDF diretamente em Downloads, sem diálogo de impressão, mantendo texto selecionável e links. Exporte uma mensagem longa como uma imagem PNG ou reutilize o conteúdo em Word e Markdown. A extensão converte mensagens que você abriu e expandiu no navegador.
+
+O Chromium preserva fontes, cores, fundos e tabelas quando possível. A paginação A4, imagens remotas e quadros de animação podem variar. O Gmail já oferece Imprimir → Salvar como PDF; o Gmail2PDF adiciona download direto e um menu de formatos.
 
 ![Gmail2PDF usage — synthetic email](docs/images/usage-pt_BR.png)
 
@@ -43,7 +51,7 @@ O [GoodExts](https://goodexts.com) reúne extensões e ferramentas de produtivid
 
 ## Development
 
-Version 0.3.1. Run targeted checks with Python Playwright and PyMuPDF installed.
+Version 0.3.2. Run targeted checks with Python Playwright and PyMuPDF installed.
 
 ```powershell
 python -X utf8 tests/usage-preview.py
