@@ -1,14 +1,14 @@
-<p align="center"><img src="extension/icons/icon-128.png" width="88" alt="MailPrint"></p>
+<p align="center"><img src="extension/icons/icon-128.png" width="88" alt="Gmail2PDF"></p>
 
-# MailPrint
+# Gmail2PDF
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Português (Brasil)](README.pt-BR.md)
 
 **把 Gmail 邮件保存成方便留存的格式。**
 
-MailPrint 是轻量开源 Chrome 插件，读取已展开邮件的实际样式。PDF 保留可选择文字与链接，PNG 保存连续长图。
+Gmail2PDF 是轻量开源 Chrome 插件，读取已展开邮件的实际样式。PDF 保留可选择文字与链接，PNG 保存连续长图。
 
-![MailPrint usage — synthetic email](docs/images/usage-zh_CN.png)
+![Gmail2PDF usage — synthetic email](docs/images/usage-zh_CN.png)
 
 左键点击红色 PDF 图标直接下载。右键打开格式菜单，选择 PDF、PNG 长图、Word（.doc）或 Markdown（.md）。Shift + 左键添加主题、发件人和时间。键盘聚焦按钮后可按 Shift + F10 打开菜单。
 
@@ -39,11 +39,11 @@ MailPrint 是轻量开源 Chrome 插件，读取已展开邮件的实际样式�
 
 ## GoodExts
 
-[GoodExts 官网](https://goodexts.com) 提供浏览器插件和效率工具。MailPrint 普通收录于 [运营工具](https://goodexts.com/zh/operations)。
+[GoodExts 官网](https://goodexts.com) 提供浏览器插件和效率工具。Gmail2PDF 普通收录于 [运营工具](https://goodexts.com/zh/operations)。
 
 ## Development
 
-Version 0.3.0. Run targeted checks with Python Playwright and PyMuPDF installed.
+Version 0.3.1. Run targeted checks with Python Playwright and PyMuPDF installed.
 
 ```powershell
 python -X utf8 tests/usage-preview.py

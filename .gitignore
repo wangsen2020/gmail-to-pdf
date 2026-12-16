@@ -1,3 +1,5 @@
 /MailPrint-*.zip
 /__pycache__/
 /tests/__pycache__/
+
+/Gmail2PDF-*.zip

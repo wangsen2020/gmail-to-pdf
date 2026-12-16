@@ -86,7 +86,7 @@ async function reconnectGmail() {
     try {
       await chrome.scripting.executeScript({target:{tabId:tab.id},files:spec.js})
     } catch (error) {
-      console.warn('MailPrint reconnect',tab.id,error.message)
+      console.warn('Gmail2PDF reconnect',tab.id,error.message)
     }
   }))
 }
