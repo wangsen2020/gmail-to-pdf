@@ -1,0 +1,86 @@
+{
+  "extName": {
+    "message": "MailPrint — Gmail to PDF"
+  },
+  "extDesc": {
+    "message": "Save expanded Gmail messages as styled PDF or PNG. Shift-click adds an archive header."
+  },
+  "save": {
+    "message": "Save expanded messages as PDF"
+  },
+  "tip": {
+    "message": "Click for PDF · Right-click for more formats · Shift + click for archive PDF"
+  },
+  "dismiss": {
+    "message": "Dismiss"
+  },
+  "open": {
+    "message": "Open a message first"
+  },
+  "preparing": {
+    "message": "Preparing $VALUE$…",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "download": {
+    "message": "$VALUE$ download started",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "missing": {
+    "message": "Download started with missing images"
+  },
+  "retry": {
+    "message": "Please retry"
+  },
+  "updated": {
+    "message": "Extension updated. Refresh Gmail and retry."
+  },
+  "failed": {
+    "message": "Export failed · $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeout": {
+    "message": "Export timed out. Check your connection and retry."
+  },
+  "dimensions": {
+    "message": "Could not determine image dimensions"
+  },
+  "tooLong": {
+    "message": "Message too long. Expand fewer messages and retry."
+  },
+  "changed": {
+    "message": "Export page changed"
+  },
+  "generate": {
+    "message": "Could not generate file"
+  },
+  "archive": {
+    "message": "Archive"
+  },
+  "closed": {
+    "message": "Export page closed"
+  },
+  "formats": {
+    "message": "Export format"
+  },
+  "png": {
+    "message": "PNG long image"
+  },
+  "doc": {
+    "message": "Word document (.doc)"
+  },
+  "md": {
+    "message": "Markdown (.md)"
+  }
+}

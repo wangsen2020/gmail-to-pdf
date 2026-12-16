@@ -1,0 +1,86 @@
+{
+  "extName": {
+    "message": "MailPrint — Gmail para PDF"
+  },
+  "extDesc": {
+    "message": "Salve mensagens abertas do Gmail em PDF ou PNG com a formatação original. Shift + clique adiciona um cabeçalho."
+  },
+  "save": {
+    "message": "Salvar mensagens abertas em PDF"
+  },
+  "tip": {
+    "message": "Clique para PDF · Botão direito para mais formatos · Shift + clique para PDF com cabeçalho"
+  },
+  "dismiss": {
+    "message": "Fechar"
+  },
+  "open": {
+    "message": "Abra uma mensagem primeiro"
+  },
+  "preparing": {
+    "message": "Preparando $VALUE$…",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "download": {
+    "message": "Download de $VALUE$ iniciado",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "missing": {
+    "message": "Download iniciado com imagens indisponíveis"
+  },
+  "retry": {
+    "message": "Tente novamente"
+  },
+  "updated": {
+    "message": "Extensão atualizada. Atualize o Gmail e tente novamente."
+  },
+  "failed": {
+    "message": "Falha ao exportar · $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeout": {
+    "message": "A exportação expirou. Verifique a conexão e tente novamente."
+  },
+  "dimensions": {
+    "message": "Não foi possível determinar as dimensões da imagem"
+  },
+  "tooLong": {
+    "message": "Mensagem muito longa. Abra menos mensagens e tente novamente."
+  },
+  "changed": {
+    "message": "A página de exportação mudou"
+  },
+  "generate": {
+    "message": "Não foi possível gerar o arquivo"
+  },
+  "archive": {
+    "message": "Arquivo"
+  },
+  "closed": {
+    "message": "Página de exportação fechada"
+  },
+  "formats": {
+    "message": "Formato de exportação"
+  },
+  "png": {
+    "message": "Imagem longa PNG"
+  },
+  "doc": {
+    "message": "Documento Word (.doc)"
+  },
+  "md": {
+    "message": "Markdown (.md)"
+  }
+}
