@@ -51,7 +51,7 @@ Email bodies are not sent to a conversion service or stored by the extension. Lo
 
 ## Development
 
-Version 0.3.1. Run targeted checks with Python Playwright and PyMuPDF installed.
+Version 0.3.2. Run targeted checks with Python Playwright and PyMuPDF installed.
 
 ```powershell
 python -X utf8 tests/usage-preview.py

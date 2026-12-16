@@ -51,7 +51,7 @@ Gmail2PDF 是面向个人邮件留存的 Chrome 插件。直接把 Gmail 邮件�
 
 ## Development
 
-Version 0.3.1. Run targeted checks with Python Playwright and PyMuPDF installed.
+Version 0.3.2. Run targeted checks with Python Playwright and PyMuPDF installed.
 
 ```powershell
 python -X utf8 tests/usage-preview.py
